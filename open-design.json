@@ -1,0 +1,37 @@
+{
+  "specVersion": "1.0.0",
+  "name": "reusable-workflow-plugin-authoring",
+  "version": "0.1.0",
+  "description": "Scaffold a local Open Design plugin from a reusable workflow brief.",
+  "mode": "skill",
+  "taskKind": "plugin-authoring",
+  "inputs": {
+    "pluginGoal": {
+      "type": "string",
+      "description": "Reusable workflow described by the user's prompt.",
+      "required": true
+    }
+  },
+  "pipeline": {
+    "stage": "discovery",
+    "atoms": [
+      "discovery-question-form",
+      "todo-write",
+      "critique-theater"
+    ],
+    "until": "plugin.validated && install.confirmed"
+  },
+  "context": {
+    "skill": "generated-plugin/SKILL.md",
+    "briefSource": "user prompt",
+    "localValidation": true,
+    "localInstall": true
+  },
+  "plugin": {
+    "repo": "https://github.com/AmyShang-alt/reusable-workflow-plugin-authoring"
+  },
+  "homepage": "https://github.com/AmyShang-alt/reusable-workflow-plugin-authoring",
+  "author": {
+    "url": "https://github.com/AmyShang-alt"
+  }
+}
